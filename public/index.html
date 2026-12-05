@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall - PDF Flashcards</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="logo"><span class="logo-mark"></span>RECALL</div>
+      <nav>
+        <button class="nav-btn" data-nav="library">Library</button>
+        <button class="nav-btn" data-nav="review">Review<span id="nav-due-badge" class="badge hidden"></span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="side-stats" class="side-stats"></div>
+      </div>
+    </aside>
+    <main id="view" class="view"></main>
+  </div>
+
+  <div id="modal-root" class="modal-root hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

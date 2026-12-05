@@ -1,0 +1,19 @@
+{
+  "name": "recall-flashcards",
+  "version": "1.0.0",
+  "description": "Local RemNote-style flashcard app: generate cards from PDFs with Gemini, review with spaced repetition.",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.1",
+    "unpdf": "^0.12.1"
+  }
+}
