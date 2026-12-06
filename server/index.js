@@ -21,6 +21,14 @@ const app = express()
 app.use(express.json({ limit: '2mb' }))
 app.use(express.static(path.join(ROOT, 'public')))
 
+app.get('/', (req, res) => {
+  res.sendFile(path.join(ROOT, 'public', 'landing.html'))
+})
+
+app.get('/app', (req, res) => {
+  res.sendFile(path.join(ROOT, 'public', 'app.html'))
+})
+
 const upload = multer({
   storage: multer.diskStorage({
     destination: (req, file, cb) => cb(null, UPLOADS_DIR),
@@ -276,7 +284,7 @@ app.get('/api/stats', (req, res) => {
 
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next()
-  res.sendFile(path.join(ROOT, 'public', 'index.html'))
+  res.sendFile(path.join(ROOT, 'public', 'landing.html'))
 })
 
 app.use((err, req, res, next) => {

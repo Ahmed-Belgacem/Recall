@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall — Turn Any PDF Into Flashcards</title>
+  <meta name="description" content="Recall turns your PDFs into smart flashcards, organizes them into decks, and helps you remember with spaced repetition. Study less, remember more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/landing.css">
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <nav class="nav" id="main-nav" aria-label="Primary">
+        <a class="brand" href="#home" aria-label="Recall home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+          </span>
+          <span class="brand-name">Recall</span>
+        </a>
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions" id="nav-actions">
+          <!-- REPLACE: point to your real auth routes -->
+          <a class="btn-login" href="/app">Login <span class="sep">|</span> Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-label="Introduction">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">The smarter way to study</p>
+          <h1>Turn Any PDF Into <span class="hl">Flashcards</span> and Remember It Forever</h1>
+          <p class="hero-lead">Upload your notes, slides, or textbooks. Recall instantly generates smart flashcards, organizes them into decks, and schedules reviews so you actually remember what you learn.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="/app">Get Started Free</a>
+            <a class="btn btn-outline" href="#how-it-works">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin-right:2px"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+              See How It Works
+            </a>
+          </div>
+          <div class="hero-trust">
+            <div class="hero-avatars" aria-hidden="true">
+              <!-- REPLACE: real user avatars -->
+              <img class="av" src="https://i.pravatar.cc/72?img=47" alt="">
+              <img class="av" src="https://i.pravatar.cc/72?img=12" alt="">
+              <img class="av" src="https://i.pravatar.cc/72?img=32" alt="">
+              <img class="av" src="https://i.pravatar.cc/72?img=5" alt="">
+            </div>
+            <div class="hero-trust-text">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <strong>4.9/5</strong> from 2,000+ students
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-2">
+          <div class="hero-blob blob-blue" aria-hidden="true"></div>
+          <div class="hero-blob blob-yellow" aria-hidden="true"></div>
+          <div class="hero-blob blob-teal" aria-hidden="true"></div>
+          <div class="hero-blob blob-ring" aria-hidden="true"></div>
+          <div class="hero-dot" aria-hidden="true"></div>
+          <div class="hero-dot dot-sm" aria-hidden="true"></div>
+
+          <div class="hero-visual-frame">
+            <!-- REPLACE: swap this SVG with a real screenshot/mockup of your app (recommended 1200x800) -->
+            <svg class="hero-mockup" viewBox="0 0 800 560" role="img" aria-label="Recall app interface showing a PDF being turned into flashcard decks">
+              <defs>
+                <linearGradient id="mg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#2F4BFF;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#7A8FFF;stop-opacity:1" />
+                </linearGradient>
+              </defs>
+              <rect width="800" height="560" rx="18" fill="#F7F8FF"/>
+              <!-- sidebar (matches app) -->
+              <rect x="0" y="0" width="200" height="560" rx="18" fill="#FFFFFF"/>
+              <rect x="182" y="0" width="18" height="560" fill="#FFFFFF"/>
+              <line x1="200" y1="0" x2="200" y2="560" stroke="#E6E4EF" stroke-width="1"/>
+              <rect x="24" y="28" width="38" height="38" rx="12" fill="#2F4BFF"/>
+              <path d="M47 38 L40 49 h5 l-1 8 8 -11 h-5z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="72" y="53" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#1C1A27">Recall</text>
+              <rect x="20" y="96" width="160" height="42" rx="10" fill="#2F4BFF"/>
+              <text x="44" y="122" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Library</text>
+              <text x="44" y="166" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#4A4760">Review</text>
+              <circle cx="106" cy="161" r="10" fill="#EF4444"/>
+              <text x="102" y="165" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">7</text>
+              <line x1="24" y1="470" x2="176" y2="470" stroke="#E6E4EF" stroke-width="1"/>
+              <text x="34" y="498" font-family="Inter,Arial,sans-serif" font-size="12" fill="#6F6B80">Cards</text>
+              <text x="150" y="498" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#1C1A27">128</text>
+              <text x="34" y="522" font-family="Inter,Arial,sans-serif" font-size="12" fill="#6F6B80">Due now</text>
+              <text x="158" y="522" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#1C1A27">7</text>
+
+              <!-- main area -->
+              <text x="240" y="60" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="800" fill="#1C1A27">Your Library</text>
+              <text x="240" y="88" font-family="Inter,Arial,sans-serif" font-size="13" fill="#6F6B80">Each course you upload becomes a deck. Click one to start learning.</text>
+
+              <!-- upload dropzone (solid border, matches app) -->
+              <rect x="240" y="112" width="520" height="100" rx="16" fill="#FBFBFF" stroke="#DBE1FF" stroke-width="1.5"/>
+              <text x="500" y="154" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#1C1A27" text-anchor="middle">Drop a PDF here or click to browse</text>
+              <text x="500" y="178" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6F6B80" text-anchor="middle">Flashcards are generated in seconds</text>
+
+              <!-- deck cards -->
+              <text x="240" y="246" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#6F6B80" letter-spacing="1.5">DECKS</text>
+              <!-- card 1 -->
+              <rect x="240" y="262" width="250" height="146" rx="16" fill="#FFFFFF" stroke="#ECEAF3"/>
+              <rect x="260" y="282" width="42" height="42" rx="12" fill="#EEF0FF"/>
+              <text x="273" y="309" font-family="Inter,Arial,sans-serif" font-size="20">🧬</text>
+              <text x="260" y="350" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#1C1A27">Biology 101</text>
+              <text x="260" y="370" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6F6B80">42 cards · 2 decks</text>
+              <rect x="260" y="386" width="210" height="6" rx="3" fill="#ECEEF7"/>
+              <rect x="260" y="386" width="150" height="6" rx="3" fill="url(#mg1)"/>
+              <!-- card 2 -->
+              <rect x="510" y="262" width="250" height="146" rx="16" fill="#FFFFFF" stroke="#ECEAF3"/>
+              <rect x="530" y="282" width="42" height="42" rx="12" fill="#FFF8DB"/>
+              <text x="543" y="309" font-family="Inter,Arial,sans-serif" font-size="20">📜</text>
+              <text x="530" y="350" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#1C1A27">World History</text>
+              <text x="530" y="370" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6F6B80">36 cards · 3 decks</text>
+              <rect x="530" y="386" width="210" height="6" rx="3" fill="#ECEEF7"/>
+              <rect x="530" y="386" width="100" height="6" rx="3" fill="url(#mg1)"/>
+              <!-- card 3 -->
+              <rect x="240" y="424" width="250" height="112" rx="16" fill="#FFFFFF" stroke="#ECEAF3"/>
+              <rect x="260" y="444" width="42" height="42" rx="12" fill="#E8FAF8"/>
+              <text x="273" y="471" font-family="Inter,Arial,sans-serif" font-size="20">⚗️</text>
+              <text x="312" y="460" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#1C1A27">Chemistry</text>
+              <text x="312" y="480" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6F6B80">28 cards</text>
+              <rect x="260" y="506" width="210" height="6" rx="3" fill="#ECEEF7"/>
+              <rect x="260" y="506" width="185" height="6" rx="3" fill="url(#mg1)"/>
+              <!-- card 4 -->
+              <rect x="510" y="424" width="250" height="112" rx="16" fill="#FFFFFF" stroke="#ECEAF3"/>
+              <rect x="530" y="444" width="42" height="42" rx="12" fill="#FFF1EA"/>
+              <text x="543" y="471" font-family="Inter,Arial,sans-serif" font-size="20">📐</text>
+              <text x="582" y="460" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#1C1A27">Calculus</text>
+              <text x="582" y="480" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6F6B80">54 cards</text>
+              <rect x="530" y="506" width="210" height="6" rx="3" fill="#ECEEF7"/>
+              <rect x="530" y="506" width="70" height="6" rx="3" fill="url(#mg1)"/>
+            </svg>
+          </div>
+
+          <div class="float-badge badge-cards" aria-label="Over 1 million flashcards generated">
+            <div class="fb-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9h6M7 13h4"/></svg>
+            </div>
+            <div>
+              <div class="fb-num">1M+</div>
+              <div class="fb-label">Flashcards Generated</div>
+            </div>
+          </div>
+
+          <div class="float-badge badge-learners" aria-label="Over 50 thousand active learners">
+            <div class="fb-icon icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20v-1a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M23 20v-1a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="fb-num">50K+</div>
+              <div class="fb-label">Active Learners</div>
+            </div>
+          </div>
+
+          <div class="float-badge badge-rating" aria-label="Rated 4.9 out of 5">
+            <div class="fb-icon icon-yellow" aria-hidden="true">★</div>
+            <div>
+              <div class="fb-num">4.9 / 5</div>
+              <div class="fb-label">Student rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HIGHLIGHTS STRIP ================= -->
+    <div class="highlights" aria-label="Key highlights">
+      <div class="container">
+        <div class="highlights-grid">
+          <div class="highlight-item reveal">
+            <div class="hi-icon i-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-5"/></svg>
+            </div>
+            <span>PDF to Flashcards in Seconds</span>
+          </div>
+          <div class="highlight-item reveal reveal-delay-1">
+            <div class="hi-icon i-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <span>Spaced Repetition Built In</span>
+          </div>
+          <div class="highlight-item reveal reveal-delay-2">
+            <div class="hi-icon i-yellow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span>Smart, Organized Decks</span>
+          </div>
+          <div class="highlight-item reveal reveal-delay-3">
+            <div class="hi-icon i-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <span>Progress Tracking</span>
+          </div>
+          <div class="highlight-item reveal reveal-delay-4">
+            <div class="hi-icon i-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <span>Free to Start</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= WHY CHOOSE US ================= -->
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Why choose Recall</p>
+          <h2 id="features-heading">Everything you need to study smarter</h2>
+          <p>Stop wasting time making cards by hand. Recall does the heavy lifting so you can focus on learning.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card reveal">
+            <div class="feature-icon i-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+            </div>
+            <h3>Instant Card Generation</h3>
+            <p>Upload any PDF and get clear, study-ready flashcards in seconds. No manual typing, no copy-pasting.</p>
+          </article>
+
+          <article class="card feature-card reveal reveal-delay-1">
+            <div class="feature-icon i-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20 12a8 8 0 0 0-8-8"/></svg>
+            </div>
+            <h3>Spaced Repetition</h3>
+            <p>Reviews are scheduled at the perfect moment, right before you forget, so knowledge sticks for the long term.</p>
+          </article>
+
+          <article class="card feature-card reveal reveal-delay-2">
+            <div class="feature-icon i-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="8" height="8" rx="2"/><rect x="2" y="13" width="8" height="8" rx="2"/><rect x="14" y="13" width="8" height="8" rx="2"/></svg>
+            </div>
+            <h3>Smart Decks</h3>
+            <p>Your cards are automatically organized by topic into clean decks, so you always know what to study next.</p>
+          </article>
+
+          <article class="card feature-card reveal reveal-delay-3">
+            <div class="feature-icon i-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>Track Your Progress</h3>
+            <p>See what's due, what's mastered, and how your memory is growing with simple, motivating progress insights.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section section-alt" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-heading">From PDF to mastery in 3 simple steps</h2>
+          <p>Getting started takes less than a minute. Seriously.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-num" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3>1. Upload your PDF</h3>
+            <p>Drop in lecture slides, a textbook chapter, or your notes. Recall reads it and pulls out the key ideas.</p>
+          </div>
+
+          <div class="step-card reveal reveal-delay-1">
+            <div class="step-num" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 8h6M7 12h4"/></svg>
+            </div>
+            <h3>2. Review your flashcards</h3>
+            <p>Instantly get a deck of smart Q&amp;A and concept cards. Edit, add, or remove any card to make it yours.</p>
+          </div>
+
+          <div class="step-card reveal reveal-delay-2">
+            <div class="step-num" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3>3. Study &amp; remember</h3>
+            <p>Practice with spaced repetition that adapts to you. The right card shows up at the right time, every time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DECK PREVIEW ================= -->
+    <section class="section" id="decks" aria-labelledby="decks-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Made for every subject</p>
+          <h2 id="decks-heading">Decks built from your own material</h2>
+          <p>Here’s what your library could look like. Upload any PDF and Recall builds the deck for you.</p>
+        </div>
+
+        <div class="decks-grid">
+          <article class="card deck-card reveal">
+            <div class="deck-top">
+              <div class="deck-icon" style="background:#EEF0FF;" aria-hidden="true">🧬</div>
+              <span class="deck-tag">Biology</span>
+            </div>
+            <h3>Cell Biology Fundamentals</h3>
+            <p class="deck-meta">42 cards · Created from PDF</p>
+            <div class="deck-progress">
+              <div class="deck-progress-label"><span>Mastery</span><b>72%</b></div>
+              <div class="progress-track" role="progressbar" aria-label="Mastery 72 percent" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:72%"></div></div>
+            </div>
+          </article>
+
+          <article class="card deck-card reveal reveal-delay-1">
+            <div class="deck-top">
+              <div class="deck-icon" style="background:#FFF8DB;" aria-hidden="true">📜</div>
+              <span class="deck-tag">History</span>
+            </div>
+            <h3>World History: Key Events</h3>
+            <p class="deck-meta">36 cards · Created from PDF</p>
+            <div class="deck-progress">
+              <div class="deck-progress-label"><span>Mastery</span><b>45%</b></div>
+              <div class="progress-track" role="progressbar" aria-label="Mastery 45 percent" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:45%"></div></div>
+            </div>
+          </article>
+
+          <article class="card deck-card reveal reveal-delay-2">
+            <div class="deck-top">
+              <div class="deck-icon" style="background:#FFF1EA;" aria-hidden="true">📐</div>
+              <span class="deck-tag">Mathematics</span>
+            </div>
+            <h3>Calculus I Essentials</h3>
+            <p class="deck-meta">54 cards · Created from PDF</p>
+            <div class="deck-progress">
+              <div class="deck-progress-label"><span>Mastery</span><b>28%</b></div>
+              <div class="progress-track" role="progressbar" aria-label="Mastery 28 percent" aria-valuenow="28" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:28%"></div></div>
+            </div>
+          </article>
+
+          <article class="card deck-card reveal">
+            <div class="deck-top">
+              <div class="deck-icon" style="background:#E8FAF8;" aria-hidden="true">⚗️</div>
+              <span class="deck-tag">Chemistry</span>
+            </div>
+            <h3>Organic Chemistry Basics</h3>
+            <p class="deck-meta">61 cards · Created from PDF</p>
+            <div class="deck-progress">
+              <div class="deck-progress-label"><span>Mastery</span><b>88%</b></div>
+              <div class="progress-track" role="progressbar" aria-label="Mastery 88 percent" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:88%"></div></div>
+            </div>
+          </article>
+
+          <article class="card deck-card reveal reveal-delay-1">
+            <div class="deck-top">
+              <div class="deck-icon" style="background:#F1EEFF;" aria-hidden="true">🧠</div>
+              <span class="deck-tag">Psychology</span>
+            </div>
+            <h3>Intro to Psychology</h3>
+            <p class="deck-meta">29 cards · Created from PDF</p>
+            <div class="deck-progress">
+              <div class="deck-progress-label"><span>Mastery</span><b>61%</b></div>
+              <div class="progress-track" role="progressbar" aria-label="Mastery 61 percent" aria-valuenow="61" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:61%"></div></div>
+            </div>
+          </article>
+
+          <article class="card deck-card reveal reveal-delay-2">
+            <div class="deck-top">
+              <div class="deck-icon" style="background:#EAF8F1;" aria-hidden="true">💼</div>
+              <span class="deck-tag">Business</span>
+            </div>
+            <h3>Marketing Principles</h3>
+            <p class="deck-meta">33 cards · Created from PDF</p>
+            <div class="deck-progress">
+              <div class="deck-progress-label"><span>Mastery</span><b>15%</b></div>
+              <div class="progress-track" role="progressbar" aria-label="Mastery 15 percent" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:15%"></div></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="decks-cta reveal">
+          <a class="btn btn-primary" href="/app">See More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SPACED REPETITION EXPLAINER ================= -->
+    <section class="section section-soft" id="spaced-repetition" aria-labelledby="sr-heading">
+      <div class="container sr-grid">
+        <div class="sr-copy reveal">
+          <p class="eyebrow">The science behind Recall</p>
+          <h2 id="sr-heading">Remember more by studying less</h2>
+          <p>When you learn something new, your memory of it fades fast. Recall uses spaced repetition to bring each card back just before you forget it, turning short-term cramming into long-term knowledge.</p>
+          <ul class="sr-list">
+            <li>
+              <span class="sr-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Review at the right time.</strong> Cards you know well appear less often; tricky ones come back sooner.</span>
+            </li>
+            <li>
+              <span class="sr-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Build lasting memory.</strong> Each successful review strengthens recall and stretches the interval.</span>
+            </li>
+            <li>
+              <span class="sr-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>No guesswork.</strong> Just open Recall and study what's due today. We handle the schedule.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sr-visual reveal reveal-delay-2">
+          <div class="sr-visual-card">
+            <p class="sr-visual-title">The forgetting curve, beaten</p>
+            <p class="sr-visual-sub">Each review lifts your memory back up, for longer each time.</p>
+            <!-- Simple accessible SVG chart showing forgetting curve vs spaced repetition -->
+            <svg viewBox="0 0 560 300" role="img" aria-label="Chart showing memory declining quickly without review, but staying high with spaced repetition reviews on day 1, day 3, and day 7" style="width:100%;height:auto;display:block;">
+              <defs>
+                <linearGradient id="blueFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2F4BFF" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#2F4BFF" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- axes -->
+              <line x1="60" y1="30" x2="60" y2="250" stroke="#D9DBE8" stroke-width="1.5"/>
+              <line x1="60" y1="250" x2="530" y2="250" stroke="#D9DBE8" stroke-width="1.5"/>
+              <!-- y labels -->
+  
+              <text x="50" y="254" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="11" fill="#8A879A">0%</text>
+              <text x="50" y="146" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="11" fill="#8A879A">50%</text>
+              <text x="50" y="44" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="11" fill="#8A879A">100%</text>
+              <line x1="60" y1="142" x2="530" y2="142" stroke="#ECEEF5" stroke-width="1" stroke-dasharray="5 5"/>
+              <line x1="60" y1="40" x2="530" y2="40" stroke="#ECEEF5" stroke-width="1" stroke-dasharray="5 5"/>
+              <text x="60" y="274" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#8A879A">Day 0</text>
+              <text x="177" y="274" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#8A879A">Day 1</text>
+              <text x="295" y="274" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#8A879A">Day 3</text>
+              <text x="450" y="274" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#8A879A">Day 7</text>
+              <path d="M60,45 C100,70 130,160 177,200 C240,235 340,245 530,248" fill="none" stroke="#F87171" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+              <path d="M60,45 C100,60 140,120 177,150 L177,55 C210,70 260,110 295,140 L295,60 C340,75 400,100 450,125 L450,65 C475,78 505,95 530,105" fill="none" stroke="#2F4BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M60,45 C100,60 140,120 177,150 L177,55 C210,70 260,110 295,140 L295,60 C340,75 400,100 450,125 L450,65 C475,78 505,95 530,105 L530,250 L60,250 Z" fill="url(#blueFill)"/>
+              <circle cx="177" cy="55" r="5" fill="#2F4BFF"/>
+              <circle cx="295" cy="60" r="5" fill="#2F4BFF"/>
+              <circle cx="450" cy="65" r="5" fill="#2F4BFF"/>
+              <line x1="177" y1="150" x2="177" y2="55" stroke="#2F4BFF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <line x1="295" y1="140" x2="295" y2="60" stroke="#2F4BFF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <line x1="450" y1="125" x2="450" y2="65" stroke="#2F4BFF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <g font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="#2F4BFF">
+                <text x="177" y="26" text-anchor="middle">Review</text>
+                <text x="295" y="26" text-anchor="middle">Review</text>
+                <text x="450" y="26" text-anchor="middle">Review</text>
+              </g>
+            </svg>
+            <div class="sr-legend">
+              <span><span class="leg-dot blue"></span>With Recall (spaced reviews)</span>
+              <span><span class="leg-dot red"></span>Without review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Loved by students</p>
+          <h2 id="testimonials-heading">Don't just take our word for it</h2>
+          <p>Students use Recall to study faster and walk into exams with confidence.</p>
+        </div>
+
+        <div class="testimonial-wrap reveal">
+          <div class="testimonial-viewport" id="testimonial-viewport" aria-roledescription="carousel" aria-label="Student testimonials">
+            <div class="testimonial-track" id="testimonial-track">
+              <!-- Slide 1 -->
+              <div class="testimonial-slide" id="slide-1" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                <article class="card testimonial-card">
+                  <!-- REPLACE: real customer photo -->
+                  <img class="t-avatar" src="https://i.pravatar.cc/172?img=47" alt="Photo of Maya Patel">
+                  <div>
+                    <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="t-quote">"I used to spend hours making flashcards before every exam. Now I just upload my lecture PDFs and Recall builds the deck for me. I actually have time to study — and my grades show it."</p>
+                    <div class="t-name">Maya Patel</div>
+                    <div class="t-role">Medical student, University of Michigan</div>
+                  </div>
+                </article>
+              </div>
+              <!-- Slide 2 -->
+              <div class="testimonial-slide" id="slide-2" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                <article class="card testimonial-card">
+                  <!-- REPLACE: real customer photo -->
+                  <img class="t-avatar" src="https://i.pravatar.cc/172?img=12" alt="Photo of Daniel Kim">
+                  <div>
+                    <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="t-quote">"The spaced repetition is a game changer. I was skeptical, but after two weeks I could recall concepts from the first chapter without even trying. It feels like a cheat code for memory."</p>
+                    <div class="t-name">Daniel Kim</div>
+                    <div class="t-role">Law student, Boston University</div>
+                  </div>
+                </article>
+              </div>
+              <!-- Slide 3 -->
+              <div class="testimonial-slide" id="slide-3" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                <article class="card testimonial-card">
+                  <!-- REPLACE: real customer photo -->
+                  <img class="t-avatar" src="https://i.pravatar.cc/172?img=32" alt="Photo of Sofia Ramirez">
+                  <div>
+                    <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="t-quote">"I love how my decks stay organized by topic. I upload a PDF, do a quick review of the cards, and I'm ready to go. It's the first study tool that actually fits into my routine."</p>
+                    <div class="t-name">Sofia Ramirez</div>
+                    <div class="t-role">Psychology major, UCLA</div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="car-btn" id="prev-slide" aria-label="Previous testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Testimonial slides">
+              <button role="tab" aria-selected="true" aria-controls="slide-1" aria-label="Go to testimonial 1"></button>
+              <button role="tab" aria-selected="false" aria-controls="slide-2" aria-label="Go to testimonial 2"></button>
+              <button role="tab" aria-selected="false" aria-controls="slide-3" aria-label="Go to testimonial 3"></button>
+            </div>
+            <button class="car-btn" id="next-slide" aria-label="Next testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUSTED BY ================= -->
+    <section class="trusted" aria-label="Trusted by students from">
+      <div class="container">
+        <p class="trusted-label">Trusted by students from top universities</p>
+        <div class="logo-row">
+          <!-- REPLACE: real partner/university logos (SVG or images) -->
+          <div class="uni-logo"><span class="uni-mark" aria-hidden="true">S</span><span>Stanford</span></div>
+         
+          <div class="uni-logo"><span class="uni-mark" aria-hidden="true">M</span><span>MIT</span></div>
+          <div class="uni-logo"><span class="uni-mark" aria-hidden="true">H</span><span>Harvard</span></div>
+          <div class="uni-logo"><span class="uni-mark" aria-hidden="true">O</span><span>Oxford</span></div>
+          <div class="uni-logo"><span class="uni-mark" aria-hidden="true">C</span><span>Cambridge</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-heading">Questions? We've got answers.</h2>
+          <p>Everything you need to know about turning your PDFs into flashcards with Recall.</p>
+          <div class="faq-contact-card">
+            <div class="fc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.17L4 17.17V4z"/><path d="M8 9h8M8 13h5"/></svg>
+            </div>
+            <div>
+              <h4>Still have questions?</h4>
+              <p>We're here to help. <a href="mailto:hello@recall.app">Contact us</a></p> <!-- REPLACE: real support email -->
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list reveal reveal-delay-1" id="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+              <span>How does Recall turn a PDF into flashcards?</span>
+              <span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1" style="max-height:200px;">
+              <div class="faq-a-inner">Upload your PDF and Recall reads the content, identifies the key concepts, and generates clear question-and-answer flashcards automatically. You can review and edit every card before you start studying.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+              <span>What is spaced repetition and why does it work?</span>
+              <span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+              <div class="faq-a-inner">Spaced repetition shows you cards right before you're likely to forget them. Each time you remember a card, the interval grows longer. This proven technique helps you lock information into long-term memory with less total study time.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+              <span>What kinds of PDFs can I upload?</span>
+              <span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+              <div class="faq-a-inner">You can upload lecture slides, textbook chapters, study guides, and notes in PDF format. Recall works best with text-based PDFs. For the clearest cards, use PDFs with well-structured headings and content.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+              <span>Is Recall free to use?</span>
+              <span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+              <div class="faq-a-inner">Yes — you can get started for free. Create an account, upload a PDF, and start studying in minutes. <!-- REPLACE: add details about paid plans if applicable --></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+              <span>Can I edit the flashcards after they're generated?</span>
+              <span class="faq-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
+              <div class="faq-a-inner">Absolutely. Every card is fully editable. You can tweak wording, add your own cards, delete ones you don't need, and organize everything into decks that match how you study.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Simple pricing</p>
+          <h2 id="pricing-heading">Start free. Upgrade when you need more.</h2>
+          <p>Everything you need to study smarter, with no hidden fees.</p>
+        </div>
+        <div class="features-grid pricing-grid">
+          <article class="card feature-card reveal" style="text-align:center;">
+            <p class="eyebrow" style="margin-bottom:8px;">Free</p>
+            <h3 style="font-size:36px;margin-bottom:6px;">$0</h3>
+            <p style="color:var(--color-muted);margin-bottom:18px;">For getting started</p>
+            <p style="font-size:14px;color:var(--color-muted);line-height:2;margin-bottom:22px;">3 PDF uploads / month<br>Auto flashcard generation<br>Spaced repetition<br>Basic progress tracking</p>
+            <a class="btn btn-outline" href="/app" style="width:100%;">Get Started</a>
+          </article>
+          <article class="card feature-card reveal reveal-delay-1" style="text-align:center;border-color:#C9D2FF;box-shadow:var(--shadow-card-hover);position:relative;">
+            <span style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--color-primary);color:#fff;font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px;">Most Popular</span>
+            <p class="eyebrow" style="margin-bottom:8px;">Pro</p>
+            <h3 style="font-size:36px;margin-bottom:6px;">$6<span style="font-size:16px;color:var(--color-muted);font-weight:500;">/mo</span></h3>
+            <p style="color:var(--color-muted);margin-bottom:18px;">For serious learners</p>
+            <p style="font-size:14px;color:var(--color-muted);line-height:2;margin-bottom:22px;">Unlimited PDF uploads<br>Smart decks &amp; topics<br>Advanced analytics<br>Priority generation</p>
+            <a class="btn btn-primary" href="/app" style="width:100%;">Start Free Trial</a>
+          </article>
+          <article class="card feature-card reveal reveal-delay-2" style="text-align:center;">
+            <p class="eyebrow" style="margin-bottom:8px;">Team</p>
+            <h3 style="font-size:36px;margin-bottom:6px;">$12<span style="font-size:16px;color:var(--color-muted);font-weight:500;">/user</span></h3>
+            <p style="color:var(--color-muted);margin-bottom:18px;">For study groups</p>
+            <p style="font-size:14px;color:var(--color-muted);line-height:2;margin-bottom:22px;">Everything in Pro<br>Shared decks<br>Team workspace<br>Admin controls</p>
+            <a class="btn btn-outline" href="/app" style="width:100%;">Contact Sales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BLOG / RESOURCES ================= -->
+    <section class="section section-alt" id="blog" aria-labelledby="blog-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">From the blog</p>
+          <h2 id="blog-heading">Tips for learning that actually sticks</h2>
+          <p>Practical advice on studying, memory, and making the most of your flashcards.</p>
+        </div>
+        <div class="decks-grid">
+          <article class="card deck-card reveal">
+            <div class="deck-top">
+              <div class="deck-icon" style="background:#EEF0FF;" aria-hidden="true">📘</div>
+              <span class="deck-tag">Study Tips</span>
+            </div>
+            <h3>How to Turn Lecture Notes into Flashcards That Work</h3>
+            <p class="deck-meta" style="margin-bottom:14px;">A simple method for pulling out the ideas that matter most.</p>
+            <a href="#" style="color:var(--color-primary);font-weight:600;font-size:14px;margin-top:auto;">Read more →</a>
+          </article>
+          <article class="card deck-card reveal reveal-delay-1">
+            <div class="deck-top">
+              <div class="deck-icon" style="background:#FFF8DB;" aria-hidden="true">🧠</div>
+              <span class="deck-tag">Memory</span>
+            </div>
+            <h3>Spaced Repetition Explained in Plain English</h3>
+            <p class="deck-meta" style="margin-bottom:14px;">Why timing your reviews beats cramming every time.</p>
+            <a href="#" style="color:var(--color-primary);font-weight:600;font-size:14px;margin-top:auto;">Read more →</a>
+          </article>
+          <article class="card deck-card reveal reveal-delay-2">
+            <div class="deck-top">
+              <div class="deck-icon" style="background:#EAF8F1;" aria-hidden="true">⏱️</div>
+              <span class="deck-tag">Productivity</span>
+            </div>
+            <h3>The 20-Minute Study Routine for Busy Students</h3>
+            <p class="deck-meta" style="margin-bottom:14px;">A realistic daily habit you can actually stick with.</p>
+            <a href="#" style="color:var(--color-primary);font-weight:600;font-size:14px;margin-top:auto;">Read more →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="final-cta" id="contact" aria-labelledby="final-cta-heading">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-copy">
+            <h2 id="final-cta-heading">Ready to remember what you learn?</h2>
+            <p>Turn your next PDF into a deck of smart flashcards and start studying the easy way.</p>
+          </div>
+          <div class="cta-action">
+            <a class="btn btn-white" href="/app">Get Started Free</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home" aria-label="Recall home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+            </span>
+            <span class="brand-name">Recall</span>
+          </a>
+          <p>Turn your PDFs into flashcards and remember more with spaced repetition. Study smarter, not harder.</p>
+          <div class="socials" aria-label="Social media">
+            <a href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#decks">Deck Library</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="mailto:hello@recall.app">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Study Guides</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Recall. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/landing.js"></script>
+</body>
+</html>
