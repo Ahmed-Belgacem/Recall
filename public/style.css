@@ -140,21 +140,24 @@ h1 { font-size: 24px; margin: 0 0 4px; }
 
 button.btn {
   appearance: none;
-  border: 1px solid var(--line);
-  background: #fff;
+  border: none;
+  background: #F1F2F6;
   border-radius: 9px;
   padding: 8px 14px;
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
   cursor: pointer;
-  transition: all .12s ease;
+  transition: background-color 0.15s ease;
 }
-button.btn:hover { border-color: #cdc7e6; background: #faf9fe; }
-button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-button.btn.primary:hover { filter: brightness(1.08); }
-button.btn.danger { color: var(--red); }
-button.btn.danger:hover { background: #fef2f2; border-color: #fecaca; }
+button.btn:hover { background: #E4E6EC; }
+button.btn:hover,
+button.btn:focus,
+button.btn:focus-visible { outline: none; box-shadow: none; border: none; }
+button.btn.primary { background: var(--accent); border: none; color: #fff; }
+button.btn.primary:hover { background: #2540E0; }
+button.btn.danger { background: #FFE4E4; color: #E5484D; border: none; }
+button.btn.danger:hover { background: #F9D2D2; }
 button.btn.small { padding: 5px 10px; font-size: 13px; }
 button.btn:disabled { opacity: .5; cursor: not-allowed; }
 
