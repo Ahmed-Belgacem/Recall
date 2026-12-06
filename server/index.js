@@ -2,7 +2,7 @@ import express from 'express'
 import multer from 'multer'
 import path from 'node:path'
 import fs from 'node:fs'
-import { config, ROOT, UPLOADS_DIR } from './config.js'
+import { config, ROOT, UPLOADS_DIR, setGeminiApiKey } from './config.js'
 import { db, q, nowISO, dueQueue } from './db.js'
 import { extractPdfPages, buildPageContext } from './pdf.js'
 import { applySchedule } from './srs.js'
@@ -52,6 +52,14 @@ const wrap = fn => (req, res) => Promise.resolve(fn(req, res)).catch(err => fail
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, model: config.geminiModel, hasKey: Boolean(config.geminiApiKey) })
+})
+
+app.post('/api/settings/key', (req, res) => {
+  const key = String((req.body || {}).key || '').trim()
+  if (!key) return fail(res, 400, 'API key is required.')
+  if (key.length < 10) return fail(res, 400, 'That does not look like a valid API key.')
+  setGeminiApiKey(key)
+  res.json({ ok: true, hasKey: true })
 })
 
 app.post('/api/documents', upload.single('pdf'), wrap(async (req, res) => {

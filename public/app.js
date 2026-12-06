@@ -87,7 +87,29 @@ async function renderLibrary() {
   view.innerHTML = `
     <h1>Library</h1>
     <p class="sub">Each course you upload becomes a deck. Click one to see its cards and start learning.</p>
-    ${noKey ? `<div class="banner"><b>GEMINI_API_KEY is not configured.</b> Create a <code>.env</code> file in the project folder with your key from aistudio.google.com/apikey, then restart the app.</div>` : ''}
+    ${noKey ? `
+    <div class="banner" id="key-banner">
+      <div style="font-weight:700;margin-bottom:6px;">Gemini API key needed</div>
+      <div style="margin-bottom:10px;">Add your key to generate topics and flashcards. Get one at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</div>
+      <div class="key-row">
+        <input id="api-key-input" class="key-input" type="password" placeholder="Paste your Gemini API key" autocomplete="off" spellcheck="false">
+        <button class="btn primary small" id="save-key-btn">Save key</button>
+      </div>
+      <div id="key-msg" class="hint" style="margin-top:8px;"></div>
+    </div>` : `
+    <div class="key-config card" id="key-config">
+      <div class="key-config-row">
+        <span class="hint">Gemini API key is configured.</span>
+        <button class="btn small" id="toggle-key-btn" type="button">Change key</button>
+      </div>
+      <div id="key-form" class="hidden" style="margin-top:12px;">
+        <div class="key-row">
+          <input id="api-key-input" class="key-input" type="password" placeholder="Paste a new Gemini API key" autocomplete="off" spellcheck="false">
+          <button class="btn primary small" id="save-key-btn">Save key</button>
+        </div>
+        <div id="key-msg" class="hint" style="margin-top:8px;"></div>
+      </div>
+    </div>`}
     <div class="dropzone" id="dropzone">
       <b>Drop a PDF here</b> or click to browse<br>
       <span style="font-size:13px">Text is extracted locally; topics and cards are generated with ${esc(state.health?.model || 'Gemini Flash')}</span>
@@ -105,6 +127,39 @@ async function renderLibrary() {
   dz.ondragleave = () => dz.classList.remove('drag')
   dz.ondrop = e => { e.preventDefault(); dz.classList.remove('drag'); if (e.dataTransfer.files[0]) uploadPdf(e.dataTransfer.files[0]) }
   fi.onchange = () => { if (fi.files[0]) uploadPdf(fi.files[0]); fi.value = '' }
+
+  const toggleKeyBtn = $('#toggle-key-btn')
+  if (toggleKeyBtn) {
+    toggleKeyBtn.onclick = () => {
+      const form = $('#key-form')
+      const hidden = form.classList.toggle('hidden')
+      toggleKeyBtn.textContent = hidden ? 'Change key' : 'Cancel'
+      if (!hidden) $('#api-key-input')?.focus()
+    }
+  }
+
+  const saveKeyBtn = $('#save-key-btn')
+  if (saveKeyBtn) {
+    const saveKey = async () => {
+      const input = $('#api-key-input')
+      const msg = $('#key-msg')
+      const key = input.value.trim()
+      if (!key) { msg.textContent = 'Please paste an API key.'; return }
+      saveKeyBtn.disabled = true
+      msg.textContent = 'Saving...'
+      try {
+        await api('/api/settings/key', { method: 'POST', body: { key } })
+        toast('API key saved')
+        await refreshSidebar()
+        renderLibrary()
+      } catch (err) {
+        msg.textContent = err.message
+        saveKeyBtn.disabled = false
+      }
+    }
+    saveKeyBtn.onclick = saveKey
+    $('#api-key-input').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); saveKey() } }
+  }
 
   renderDocGrid()
 }
