@@ -5,6 +5,16 @@ choose card types (Q/A, Cloze, Concept) and a level of detail, then review the
 generated cards with SM-2 spaced repetition. Every card carries an explanation
 quoted verbatim from the source PDF with its page number.
 
+## Screenshots
+
+![Screenshot 1](ss/1.png)
+
+![Screenshot 2](ss/2.png)
+
+![Screenshot 3](ss/3.png)
+
+![Screenshot 4](ss/4.png)
+
 ## Setup
 
 1. Install dependencies (Node 22.5+ required):
