@@ -60,7 +60,6 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: none;
 }
 .logo-mark svg { width: 20px; height: 20px; display: block; }
 
@@ -103,7 +102,6 @@ h1 { font-size: 24px; margin: 0 0 4px; }
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
 }
 
 .dropzone {
@@ -117,7 +115,7 @@ h1 { font-size: 24px; margin: 0 0 4px; }
   transition: all .15s ease;
   margin-bottom: 30px;
 }
-.dropzone.drag { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 3px rgba(47,75,255,.08); }
+.dropzone.drag { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .dropzone b { color: var(--ink); }
 
 .doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
@@ -177,7 +175,7 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
   cursor: pointer; transition: all .12s ease;
 }
 .topic-item:hover { border-color: #c9d2ff; }
-.topic-item.on { border-color: var(--accent); background: #fbfbff; box-shadow: 0 0 0 3px rgba(47,75,255,.09); }
+.topic-item.on { border-color: var(--accent); background: #fbfbff; }
 .topic-item input { margin-top: 3px; accent-color: var(--accent); }
 .topic-name { font-weight: 600; }
 .topic-desc { color: var(--muted); font-size: 13px; margin-top: 2px; }
@@ -319,7 +317,6 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
 .modal-card {
   position: relative; background: #fff; border-radius: 16px;
   padding: 26px; width: min(480px, calc(100vw - 40px));
-  box-shadow: 0 20px 60px rgba(23,21,31,.3);
   max-height: 82vh; overflow: auto;
 }
 .modal-card h3 { margin: 0 0 14px; }
@@ -328,7 +325,7 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
 .toast {
   background: #1e1f36; color: #fff;
   padding: 11px 18px; border-radius: 10px;
-  font-size: 14px; box-shadow: var(--shadow);
+  font-size: 14px;
   animation: rise .2s ease;
   max-width: 520px;
 }
@@ -366,7 +363,7 @@ button.btn:disabled { opacity: .5; cursor: not-allowed; }
   border: 1.5px solid #fed7aa; border-radius: 9px;
   padding: 10px 12px; font-size: 14px; outline: none; background: #fff;
 }
-.key-input:focus { border-color: #fb923c; box-shadow: 0 0 0 3px rgba(251,146,60,.12); }
+.key-input:focus { border-color: #fb923c; }
 
 .key-config { padding: 14px 16px; margin-bottom: 18px; }
 .key-config-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
