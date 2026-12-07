@@ -8,11 +8,15 @@
   --color-primary-dark: #2238D9;
   --color-primary-soft: #EEF0FF;
   --color-primary-mid: #DDE3FF;
+  --color-primary-muted: #E6EAFF;
+  --color-primary-shape: #4A62FF;
+  --color-blob-blue: #D0D7FF;
+  --color-blob-yellow: #FFE8AC;
+  --color-blob-teal: #C6EEEB;
   /* Neutrals */
   --color-bg: #FFFFFF;
   --color-bg-alt: #F7F8FF;
   --color-surface: #FFFFFF;
-  --color-surface-glass: rgba(255,255,255,0.72);
   --color-ink: #1C1A27;
   --color-muted: #6F6B80;
   --color-line: #E6E4EF;
@@ -46,11 +50,6 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-pill: 999px;
-  /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(28,26,39,.05);
-  --shadow-card: 0 8px 30px rgba(28,26,39,.07);
-  --shadow-card-hover: 0 16px 40px rgba(47,75,255,.13);
-  --shadow-float: 0 12px 32px rgba(28,26,39,.10);
   /* Spacing */
   --space-1: 4px;
   --space-2: 8px;
@@ -157,13 +156,10 @@ input { font: inherit; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255,255,255,0.95);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(230,228,239,0.6);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
   transition: border-color var(--transition);
 }
-.site-header.scrolled { }
 .nav {
   display: flex;
   align-items: center;
@@ -214,7 +210,7 @@ input { font: inherit; }
   transition: all var(--transition);
 }
 .btn-login:hover { background: var(--color-primary-dark); transform: translateY(-1px); }
-.btn-login .sep { opacity: 0.6; margin: 0 4px; font-weight: 400; }
+.btn-login .sep { color: var(--color-primary-muted); margin: 0 4px; font-weight: 400; }
 .hamburger {
   display: none;
   width: 46px; height: 46px;
@@ -281,7 +277,7 @@ input { font: inherit; }
   position: relative;
   border-radius: 28px;
   background: #fff;
-  border: 1px solid rgba(255,255,255,0.9);
+  border: 1px solid var(--color-surface);
   padding: 14px;
   z-index: 2;
   transform: rotate(-1.5deg);
@@ -301,28 +297,25 @@ input { font: inherit; }
 }
 .hero-blob.blob-blue {
   width: 280px; height: 280px;
-  background: #C9D2FF;
+  background: var(--color-blob-blue);
   top: -20px; right: -30px;
   border-radius: 60% 40% 50% 50% / 50% 50% 40% 60%;
-  opacity: 0.9;
 }
 .hero-blob.blob-yellow {
   width: 160px; height: 160px;
-  background: #FFE59A;
+  background: var(--color-blob-yellow);
   bottom: 40px; left: -10px;
   border-radius: 50% 60% 40% 60% / 60% 40% 60% 40%;
-  opacity: 0.85;
 }
 .hero-blob.blob-teal {
   width: 100px; height: 100px;
-  background: #BDEDEA;
+  background: var(--color-blob-teal);
   top: 40px; left: 10px;
   border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
-  opacity: 0.9;
 }
 .hero-blob.blob-ring {
   width: 220px; height: 220px;
-  border: 28px solid rgba(47,75,255,0.10);
+  border: 28px solid var(--color-primary-mid);
   background: transparent;
   bottom: -40px; right: 40px;
 }
@@ -343,10 +336,8 @@ input { font: inherit; }
 /* Floating stat badges */
 .float-badge {
   position: absolute;
-  background: rgba(255,255,255,0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.9);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-light);
   border-radius: 16px;
   padding: 14px 20px;
   display: flex;
@@ -715,14 +706,14 @@ input { font: inherit; }
   content: '';
   position: absolute;
   border-radius: 50%;
-  background: rgba(255,255,255,0.08);
+  background: var(--color-primary-shape);
   pointer-events: none;
 }
 .cta-banner::before { width: 320px; height: 320px; top: -120px; right: 260px; }
 .cta-banner::after { width: 200px; height: 200px; bottom: -80px; left: 60px; }
 .cta-copy { position: relative; z-index: 1; max-width: 640px; }
 .cta-copy h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-bottom: 14px; color: #fff; }
-.cta-copy p { font-size: 18px; color: rgba(255,255,255,0.85); margin: 0; line-height: 1.75; }
+.cta-copy p { font-size: 18px; color: var(--color-primary-muted); margin: 0; line-height: 1.75; }
 .cta-action { position: relative; z-index: 1; flex-shrink: 0; }
 
 /* ================= FOOTER ================= */

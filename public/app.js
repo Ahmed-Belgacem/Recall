@@ -335,7 +335,7 @@ function renderGenTab() {
     if (!state.currentTopics.length) { toast('Analyze the document first to pick topics', true); return }
 
     const btn = $('#gen-btn')
-    const setLabel = html => { btn.innerHTML = '<span class="spinner" style="border-color:rgba(255,255,255,.35);border-top-color:#fff;margin-right:8px"></span>' + html }
+    const setLabel = html => { btn.innerHTML = '<span class="spinner on-primary"></span>' + html }
     btn.disabled = true
     setLabel('Generating cards...')
     try {
@@ -768,10 +768,10 @@ function renderSummary() {
       <h1>${practice ? 'Deck complete' : 'Session complete'}</h1>
       <p class="sub">${s.label ? esc(s.label) + ' - ' : ''}${s.total} ${practice ? 'cards practiced' : 'reviews finished'}.</p>
       <div class="summary-grid">
-        <div class="card stat-tile"><div class="stat-num" style="color:var(--red)">${c.again}</div><div class="stat-lbl">Again</div></div>
-        <div class="card stat-tile"><div class="stat-num" style="color:var(--amber)">${c.hard}</div><div class="stat-lbl">Hard</div></div>
-        <div class="card stat-tile"><div class="stat-num" style="color:var(--green)">${c.good}</div><div class="stat-lbl">Good</div></div>
-        <div class="card stat-tile"><div class="stat-num" style="color:var(--blue)">${c.easy}</div><div class="stat-lbl">Easy</div></div>
+        <div class="card stat-tile"><div class="stat-num" style="color:var(--color-danger)">${c.again}</div><div class="stat-lbl">Again</div></div>
+        <div class="card stat-tile"><div class="stat-num" style="color:var(--color-warning)">${c.hard}</div><div class="stat-lbl">Hard</div></div>
+        <div class="card stat-tile"><div class="stat-num" style="color:var(--color-success)">${c.good}</div><div class="stat-lbl">Good</div></div>
+        <div class="card stat-tile"><div class="stat-num" style="color:var(--color-primary)">${c.easy}</div><div class="stat-lbl">Easy</div></div>
       </div>
       ${practice ? '<p class="hint" style="text-align:center">Practice mode - these answers did not change your review schedule.</p>' : ''}
       <div style="display:flex;gap:10px;justify-content:center">
