@@ -199,18 +199,6 @@ input { font: inherit; }
   position: relative;
 }
 .nav-links a:hover { color: var(--color-primary); }
-.nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-.btn-login {
-  padding: 11px 24px;
-  border-radius: var(--radius-pill);
-  font-size: 14px;
-  font-weight: 600;
-  background: var(--color-primary);
-  color: #fff;
-  transition: all var(--transition);
-}
-.btn-login:hover { background: var(--color-primary-dark); transform: translateY(-1px); }
-.btn-login .sep { color: var(--color-primary-muted); margin: 0 4px; font-weight: 400; }
 .hamburger {
   display: none;
   width: 46px; height: 46px;
@@ -781,7 +769,7 @@ input { font: inherit; }
 }
 @media (max-width: 860px) {
   .hamburger { display: inline-flex; }
-  .nav-links, .nav-actions {
+  .nav-links {
     display: none;
     position: absolute;
     top: calc(100% + 10px);
@@ -794,16 +782,11 @@ input { font: inherit; }
     align-items: stretch;
     gap: 10px;
   }
-  .nav-links.open, .nav-actions.open { display: flex; }
-  .nav-links.open { top: calc(100% + 10px); }
-  .nav-actions.open { top: calc(100% + 10px + var(--nav-menu-h, 280px)); }
+  .nav-links.open { display: flex; top: calc(100% + 10px); }
   /* when open we stack them via JS class on nav */
-  .nav.menu-open .nav-links { display: flex; position: static; border: 0; padding: 10px 0 0; }
-  .nav.menu-open .nav-actions { display: flex; position: static; border: 0; padding: 0 0 10px; }
+  .nav.menu-open .nav-links { display: flex; position: static; border: 0; padding: 10px 0 0; width: 100%; order: 10; }
   .nav.menu-open { flex-wrap: wrap; padding: 14px 0; }
-  .nav.menu-open .nav-links, .nav.menu-open .nav-actions { width: 100%; order: 10; }
   .nav-links a { padding: 10px 4px; display: block; }
-  .nav-actions .btn-login { width: 100%; text-align: center; }
   .steps-grid { grid-template-columns: 1fr; gap: 10px; }
   .steps-grid::before { display: none; }
   .testimonial-card { grid-template-columns: 1fr; gap: 16px; padding: 28px 22px; }
@@ -836,7 +819,3 @@ input { font: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
-
-/* Pricing grid override */
-.pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 960px) { .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
